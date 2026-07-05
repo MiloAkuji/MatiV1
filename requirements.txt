@@ -1,0 +1,10 @@
+# SENTINEL — dashboard server + trainer dependencies
+flask>=3.0
+opencv-python>=4.10
+numpy>=1.26
+scipy>=1.11
+ultralytics>=8.3
+
+# GPU builds (Windows + CUDA 13.0, RTX 4080 Super). Plain `pip install torch`
+# gives CPU-only wheels; the +cuXXX local version pin is required to swap:
+#   pip install torch==2.12.1+cu130 torchvision --index-url https://download.pytorch.org/whl/cu130

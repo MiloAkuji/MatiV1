@@ -1,0 +1,110 @@
+[20:37:53] GPU: NVIDIA GeForce RTX 4080 SUPER
+[20:37:53] resuming at cycle 0 � 0 train images on disk
+[20:37:53] ===== cycle 1 =====
+[20:37:54] harvest: R1_050 +3 frames
+[20:37:54] harvest: R1_048 +3 frames
+[20:37:54] harvest: R1_054 +3 frames
+[20:37:55] harvest: R1_055 +3 frames
+[20:37:55] harvest: R1_2109 +3 frames
+[20:37:56] harvest: R1_079 +3 frames
+[20:37:56] harvest: R1_016 +3 frames
+[20:37:57] harvest: R1_013 +3 frames
+[20:37:57] harvest: R1_049 +3 frames
+[20:38:08] label: 19 frames labeled (42 vehicles), 8 empty frames dropped
+[20:38:08] dataset: 15 train / 4 val images
+[20:38:08] train: 2 epochs from yolov8n.pt on 15 images (device 0)
+Ultralytics 8.4.87  Python-3.13.7 torch-2.12.1+cu130 CUDA:0 (NVIDIA GeForce RTX 4080 SUPER, 16376MiB)
+[34m[1mengine\trainer: [0magnostic_nms=False, amp=True, angle=1.0, augment=False, auto_augment=randaugment, batch=-1, bgr=0.0, box=7.5, cache=False, cfg=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=C:\Users\Milo\sentinel_training\dataset\data.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dis=6.0, distill_model=None, dnn=False, dropout=0.0, dynamic=False, embed=None, end2end=None, epochs=2, erasing=0.4, exist_ok=True, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=640, iou=0.7, keras=False, kobj=1.0, line_width=None, lr0=0.002, lrf=0.05, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=C:\Users\Milo\Desktop\Miercoles\mti\Prototype\models\yolov8n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=latest, nbs=64, nms=False, opset=None, optimize=False, optimizer=auto, overlap_mask=True, patience=100, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=C:\Users\Milo\sentinel_training\runs, quantize=None, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=C:\Users\Milo\sentinel_training\runs\latest, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=0, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=tracktrack.yaml, translate=0.1, val=True, verbose=False, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=2, workspace=None
+[KDownloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\Milo\AppData\Roaming\Ultralytics\Arial.ttf': 100% ━━━━━━━━━━━━ 755.1KB 17.8MB/s 0.0s
+Overriding model.yaml nc=80 with nc=4
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      7360  ultralytics.nn.modules.block.C2f             [32, 32, 1, True]             
+  3                  -1  1     18560  ultralytics.nn.modules.conv.Conv             [32, 64, 3, 2]                
+  4                  -1  2     49664  ultralytics.nn.modules.block.C2f             [64, 64, 2, True]             
+  5                  -1  1     73984  ultralytics.nn.modules.conv.Conv             [64, 128, 3, 2]               
+  6                  -1  2    197632  ultralytics.nn.modules.block.C2f             [128, 128, 2, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    460288  ultralytics.nn.modules.block.C2f             [256, 256, 1, True]           
+  9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]                 
+ 10                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 11             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 12                  -1  1    148224  ultralytics.nn.modules.block.C2f             [384, 128, 1]                 
+ 13                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 14             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 15                  -1  1     37248  ultralytics.nn.modules.block.C2f             [192, 64, 1]                  
+ 16                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+ 17            [-1, 12]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 18                  -1  1    123648  ultralytics.nn.modules.block.C2f             [192, 128, 1]                 
+ 19                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+ 20             [-1, 9]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 21                  -1  1    493056  ultralytics.nn.modules.block.C2f             [384, 256, 1]                 
+ 22        [15, 18, 21]  1    752092  ultralytics.nn.modules.head.Detect           [4, 16, None, [64, 128, 256]] 
+Model summary: 130 layers, 3,011,628 parameters, 3,011,612 gradients, 8.2 GFLOPs
+
+Transferred 319/355 items from pretrained weights
+Freezing layer 'model.22.dfl.conv.weight'
+[34m[1mAMP: [0mrunning Automatic Mixed Precision (AMP) checks...
+[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt to 'yolo26n.pt': 10% ━─────────── 576.0KB/5.3MB 5.4MB/s 0.1s<0.9s[KDownloading https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt to 'yolo26n.pt': 100% ━━━━━━━━━━━━ 5.3MB 26.1MB/s 0.2s
+[34m[1mAMP: [0mchecks passed 
+[34m[1mtrain: [0mFast image access  (ping: 0.00.0 ms, read: 637.9231.5 MB/s, size: 34.9 KB)
+[K[34m[1mtrain: [0mScanning C:\Users\Milo\sentinel_training\dataset\labels\train... 15 images, 3 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 15/15 684.7it/s 0.0s
+[34m[1mtrain: [0mNew cache created: C:\Users\Milo\sentinel_training\dataset\labels\train.cache
+[34m[1mAutoBatch: [0mComputing optimal batch size for imgsz=640 at 60.0% CUDA memory utilization.
+[34m[1mAutoBatch: [0mCUDA:0 (NVIDIA GeForce RTX 4080 SUPER) 15.99G total, 0.37G reserved, 0.32G allocated, 15.30G free
+      Params      GFLOPs  GPU_mem (GB)  forward (ms) backward (ms)                   input                  output
+     3011628       8.197         0.407         33.37           nan        (1, 3, 640, 640)                    list
+     3011628       16.39         0.854          26.5           nan        (2, 3, 640, 640)                    list
+     3011628       32.79         1.422         24.99           nan        (4, 3, 640, 640)                    list
+     3011628       65.58         2.689         29.23           nan        (8, 3, 640, 640)                    list
+[34m[1mAutoBatch: [0mUsing batch-size 15 for CUDA:0 5.62G/15.99G (35%) 
+[34m[1mtrain: [0mFast image access  (ping: 0.00.0 ms, read: 496.3156.7 MB/s, size: 30.6 KB)
+[K[34m[1mtrain: [0mScanning C:\Users\Milo\sentinel_training\dataset\labels\train.cache... 15 images, 3 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 15/15 6.3Mit/s 0.0s
+[34m[1mval: [0mFast image access  (ping: 0.10.0 ms, read: 255.853.0 MB/s, size: 36.4 KB)
+[K[34m[1mval: [0mScanning C:\Users\Milo\sentinel_training\dataset\labels\val... 4 images, 1 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 4/4 438.1it/s 0.0s
+[34m[1mval: [0mNew cache created: C:\Users\Milo\sentinel_training\dataset\labels\val.cache
+[34m[1moptimizer:[0m 'optimizer=auto' found, ignoring 'lr0=0.002' and 'momentum=0.937' and determining best 'optimizer', 'lr0' and 'momentum' automatically... 
+[34m[1moptimizer:[0m AdamW(lr=0.00125, momentum=0.9) with parameter groups 57 weight(decay=0.0), 64 weight(decay=0.00046875), 63 bias(decay=0.0)
+Image sizes 640 train, 640 val
+Using 2 dataloader workers
+Logging results to [1mC:\Users\Milo\sentinel_training\runs\latest[0m
+Starting training for 2 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+[K        1/2      1.89G      1.134      4.687     0.9319         56        640: 0% ──────────── 0/1  3.9s[K        1/2      1.89G      1.134      4.687     0.9319         56        640: 100% ━━━━━━━━━━━━ 1/1 3.9s/it 3.9s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 5.8it/s 0.2s
+                   all          4          6          0          0          0          0
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+[K        2/2      1.89G     0.9871      4.435     0.9421         61        640: 0% ──────────── 0/1  0.2s[K        2/2      1.89G     0.9871      4.435     0.9421         61        640: 100% ━━━━━━━━━━━━ 1/1 4.6it/s 0.2s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 11.1it/s 0.1s
+                   all          4          6          0          0          0          0
+
+2 epochs completed in 0.001 hours.
+Optimizer stripped from C:\Users\Milo\sentinel_training\runs\latest\weights\last.pt, 6.2MB
+Optimizer stripped from C:\Users\Milo\sentinel_training\runs\latest\weights\best.pt, 6.2MB
+
+Validating C:\Users\Milo\sentinel_training\runs\latest\weights\best.pt...
+Ultralytics 8.4.87  Python-3.13.7 torch-2.12.1+cu130 CUDA:0 (NVIDIA GeForce RTX 4080 SUPER, 16376MiB)
+Model summary (fused): 73 layers, 3,006,428 parameters, 0 gradients, 8.1 GFLOPs
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 16.5it/s 0.1s
+                   all          4          6          0          0          0          0
+Speed: 0.5ms preprocess, 4.3ms inference, 0.0ms loss, 4.1ms postprocess per image
+Ultralytics 8.4.87  Python-3.13.7 torch-2.12.1+cu130 CUDA:0 (NVIDIA GeForce RTX 4080 SUPER, 16376MiB)
+Model summary (fused): 73 layers, 3,006,428 parameters, 0 gradients, 8.1 GFLOPs
+[34m[1mval: [0mFast image access  (ping: 0.10.0 ms, read: 304.291.2 MB/s, size: 36.4 KB)
+[K[34m[1mval: [0mScanning C:\Users\Milo\sentinel_training\dataset\labels\val.cache... 4 images, 1 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 4/4 1.3Mit/s 0.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 2.0s/it 2.0s
+                   all          4          6          0          0          0          0
+Speed: 1.2ms preprocess, 21.2ms inference, 0.0ms loss, 3.5ms postprocess per image
+Ultralytics 8.4.87  Python-3.13.7 torch-2.12.1+cu130 CUDA:0 (NVIDIA GeForce RTX 4080 SUPER, 16376MiB)
+YOLOv8n summary (fused): 72 layers, 3,151,904 parameters, 0 gradients, 8.7 GFLOPs
+[34m[1mval: [0mFast image access  (ping: 0.10.0 ms, read: 301.286.7 MB/s, size: 36.4 KB)
+[K[34m[1mval: [0mScanning C:\Users\Milo\sentinel_training\dataset\labels\val.cache... 4 images, 1 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 4/4 1.5Mit/s 0.0s
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 2.0s/it 2.0s
+                   all          4          6     0.0286      0.167     0.0183     0.0165
+Speed: 1.3ms preprocess, 8.5ms inference, 0.0ms loss, 3.1ms postprocess per image
+[20:38:26] eval: candidate mAP50-95 0.0000 vs champion 0.0165
+[20:38:26] candidate did not beat champion — keeping current model

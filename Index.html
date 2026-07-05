@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#06080b;}
+  *{box-sizing:border-box;}
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.09);border-radius:0;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  @keyframes scLive{0%,100%{opacity:1;}50%{opacity:0.25;}}
+  @keyframes scScan{0%{transform:translateY(-100%);}100%{transform:translateY(1400%);}}
+  @keyframes scFlicker{0%,100%{opacity:0.5;}45%{opacity:0.62;}50%{opacity:0.28;}55%{opacity:0.6;}}
+  @keyframes scBlink{0%,100%{opacity:1;}50%{opacity:0.35;}}
+</style>
+</helmet>
+<div style="height:100vh;width:100vw;display:flex;flex-direction:column;background:#06080b;color:#c7d0da;font-family:'IBM Plex Sans',sans-serif;overflow:hidden;position:relative;">
+
+  <!-- ============ TOP BAR ============ -->
+  <div style="height:54px;flex:0 0 54px;display:flex;align-items:center;gap:0;border-bottom:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,#0a0e14,#080b10);padding:0 16px;position:relative;z-index:5;">
+    <div style="display:flex;align-items:center;gap:11px;padding-right:18px;border-right:1px solid rgba(255,255,255,0.07);height:100%;">
+      <div style="width:16px;height:16px;transform:rotate(45deg);border:1.5px solid oklch(0.7 0.12 242);box-shadow:0 0 12px oklch(0.6 0.13 242 / 0.6);position:relative;">
+        <div style="position:absolute;inset:3px;background:oklch(0.7 0.12 242 / 0.65);"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;line-height:1.05;">
+        <span style="font-size:14px;font-weight:600;letter-spacing:0.16em;color:#eef2f6;">Mati Technologies - Miercoles</span>
+        <span style="font-size:8.5px;font-weight:500;letter-spacing:0.24em;color:#5c6673;font-family:'IBM Plex Mono',monospace;">URBAN CCTV GRID</span>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:20px;padding:0 20px;">
+      <div style="display:flex;flex-direction:column;line-height:1.15;">
+        <span style="font-size:8px;letter-spacing:0.18em;color:#586472;font-family:'IBM Plex Mono',monospace;">FEEDS</span>
+        <span style="font-size:14px;font-weight:600;color:#e8edf2;font-family:'IBM Plex Mono',monospace;">{{ counts.total }}</span>
+      </div>
+      <div style="display:flex;flex-direction:column;line-height:1.15;">
+        <span style="font-size:8px;letter-spacing:0.18em;color:#586472;font-family:'IBM Plex Mono',monospace;">ONLINE</span>
+        <span style="font-size:14px;font-weight:600;color:oklch(0.78 0.11 152);font-family:'IBM Plex Mono',monospace;">{{ counts.online }}</span>
+      </div>
+      <div style="display:flex;flex-direction:column;line-height:1.15;">
+        <span style="font-size:8px;letter-spacing:0.18em;color:#586472;font-family:'IBM Plex Mono',monospace;">ALERTS</span>
+        <span style="font-size:14px;font-weight:600;color:oklch(0.72 0.15 40);font-family:'IBM Plex Mono',monospace;">{{ counts.alerts }}</span>
+      </div>
+    </div>
+
+    <div style="flex:1;display:flex;justify-content:center;">
+      <div style="display:flex;align-items:center;gap:8px;width:340px;max-width:40vw;height:30px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);padding:0 10px;">
+        <div style="width:11px;height:11px;border:1.4px solid #566;border-radius:50%;position:relative;flex:0 0 auto;"><div style="position:absolute;width:5px;height:1.4px;background:#566;bottom:-2px;right:-3px;transform:rotate(45deg);transform-origin:left;"></div></div>
+        <span style="font-size:11px;color:#5c6673;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;">Search feeds, zones, detections…</span>
+        <span style="margin-left:auto;font-size:9px;color:#414b57;font-family:'IBM Plex Mono',monospace;border:1px solid rgba(255,255,255,0.09);padding:1px 4px;">⌘K</span>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div style="display:flex;height:30px;border:1px solid rgba(255,255,255,0.09);">
+        <div onClick="{{ setWall }}" style="{{ wallBtnStyle }}">WALL</div>
+        <div onClick="{{ setFocus }}" style="{{ focusBtnStyle }}">FOCUS</div>
+        <div onClick="{{ setPeople }}" style="{{ peopleBtnStyle }}">PEOPLE</div>
+      </div>
+      <div style="display:flex;flex-direction:column;line-height:1.15;text-align:right;">
+        <span style="font-size:14px;font-weight:500;color:#e8edf2;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;">{{ clock }}</span>
+        <span style="font-size:8.5px;letter-spacing:0.14em;color:#586472;font-family:'IBM Plex Mono',monospace;">{{ date }} · UTC</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:9px;padding-left:16px;border-left:1px solid rgba(255,255,255,0.07);height:100%;">
+        <div style="width:28px;height:28px;border:1px solid rgba(255,255,255,0.12);background:oklch(0.28 0.03 242);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:#cdd6df;font-family:'IBM Plex Mono',monospace;">KV</div>
+        <div style="display:flex;flex-direction:column;line-height:1.2;">
+          <span style="font-size:11px;font-weight:500;color:#d3dbe3;">K. Vance</span>
+          <span style="font-size:8px;letter-spacing:0.12em;color:#586472;font-family:'IBM Plex Mono',monospace;">OPR · GRID-CTRL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BODY ============ -->
+  <div style="flex:1;display:flex;min-height:0;">
+
+    <!-- LEFT: ROSTER -->
+    <div style="width:262px;flex:0 0 262px;border-right:1px solid rgba(255,255,255,0.08);background:#080b10;display:flex;flex-direction:column;min-height:0;">
+      <div style="height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <span style="font-size:9.5px;font-weight:600;letter-spacing:0.2em;color:#8592a0;">CAMERA ROSTER</span>
+        <span style="font-size:9px;color:#4c5561;font-family:'IBM Plex Mono',monospace;">{{ counts.total }} NODES</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <sc-for list="{{ zones }}" as="z" hint-placeholder-count="5">
+          <div onClick="{{ z.onSelect }}" style="{{ z.style }}">{{ z.name }}</div>
+        </sc-for>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:6px 8px;">
+        <sc-for list="{{ camList }}" as="c" hint-placeholder-count="9">
+          <div onClick="{{ c.onSelect }}" style="{{ c.rowStyle }}">
+            <div style="{{ c.dotStyle }}"></div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25;">
+              <span style="font-size:11.5px;font-weight:500;color:#d5dde5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ c.name }}</span>
+              <span style="font-size:8.5px;letter-spacing:0.08em;color:#5b6572;font-family:'IBM Plex Mono',monospace;">{{ c.sub }}</span>
+            </div>
+            <span style="{{ c.idStyle }}">{{ c.id }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:0 0 auto;border-top:1px solid rgba(255,255,255,0.06);padding:9px 14px;display:flex;flex-direction:column;gap:5px;">
+        <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:9px;"><span style="color:#586472;letter-spacing:0.1em;">MODEL</span><span style="color:#9aa6b3;">{{ modelName }}</span></div>
+        <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:9px;"><span style="color:#586472;letter-spacing:0.1em;">INFER</span><span style="color:oklch(0.78 0.11 152);">{{ inferMs }}</span></div>
+      </div>
+    </div>
+
+    <!-- CENTER -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0;background:radial-gradient(120% 100% at 50% 0%,#0a0e13 0%,#06080b 70%);">
+      <div style="height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:9.5px;font-weight:600;letter-spacing:0.2em;color:#8592a0;">{{ centerTitle }}</span>
+          <span style="font-size:9px;color:#4c5561;font-family:'IBM Plex Mono',monospace;letter-spacing:0.08em;">{{ centerSub }}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;">
+          <div style="width:6px;height:6px;background:oklch(0.72 0.16 25);border-radius:50%;animation:scLive 1.6s ease-in-out infinite;"></div>
+          <span style="font-size:9px;font-weight:500;letter-spacing:0.14em;color:oklch(0.75 0.14 25);font-family:'IBM Plex Mono',monospace;">LIVE · REC</span>
+        </div>
+      </div>
+
+      <div style="flex:1;min-height:0;padding:14px;">
+        <!-- WALL -->
+        <sc-if value="{{ isWall }}" hint-placeholder-val="{{ true }}">
+          <div style="height:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));grid-auto-rows:minmax(160px,1fr);gap:10px;overflow-y:auto;">
+            <sc-for list="{{ gridCameras }}" as="cam" hint-placeholder-count="9">
+              <div onClick="{{ cam.onSelect }}" style="{{ cam.tileStyle }}">
+                <img src="{{ cam.src }}" style="{{ cam.feedStyle }}">
+                <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0)_0px,rgba(0,0,0,0)_2px,rgba(0,0,0,0.16)_3px);pointer-events:none;"></div>
+                <div style="position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(180deg,rgba(120,180,255,0.14),transparent);pointer-events:none;animation:scScan 5.5s linear infinite;"></div>
+
+                <sc-for list="{{ cam.boxes }}" as="b" hint-placeholder-count="0">
+                  <div style="{{ b.style }}">
+                    <span style="{{ b.chipStyle }}">{{ b.label }}</span>
+                  </div>
+                </sc-for>
+
+                <sc-if value="{{ cam.offline }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:rgba(6,8,11,0.55);animation:scFlicker 0.9s steps(2) infinite;">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.18em;color:oklch(0.66 0.16 27);">SIGNAL LOST</span>
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:0.1em;color:#5b6572;">RECONNECTING…</span>
+                  </div>
+                </sc-if>
+
+                <!-- top overlay -->
+                <div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:7px 8px;">
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:500;color:#e6ecf2;text-shadow:0 1px 3px #000;">{{ cam.id }}</span>
+                    <span style="font-size:8.5px;letter-spacing:0.1em;color:#aab6c2;text-shadow:0 1px 3px #000;">{{ cam.zone }}</span>
+                  </div>
+                  <div style="{{ cam.liveTagStyle }}">{{ cam.statusLabel }}</div>
+                </div>
+                <!-- bottom overlay -->
+                <div style="position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;padding:7px 8px;background:linear-gradient(0deg,rgba(4,6,9,0.85),transparent);">
+                  <span style="font-size:10.5px;font-weight:500;color:#dfe6ee;text-shadow:0 1px 3px #000;max-width:62%;line-height:1.15;">{{ cam.name }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:#9fb0c0;text-shadow:0 1px 3px #000;">{{ cam.stamp }}</span>
+                </div>
+                <div style="{{ cam.selRingStyle }}"></div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- FOCUS -->
+        <sc-if value="{{ isFocus }}" hint-placeholder-val="{{ false }}">
+          <div style="height:100%;display:flex;gap:12px;">
+            <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-width:0;">
+              <div style="flex:1;position:relative;overflow:hidden;border:1px solid oklch(0.6 0.11 242 / 0.55);box-shadow:0 0 0 1px oklch(0.6 0.11 242 / 0.25),0 10px 40px rgba(0,0,0,0.5);">
+                <img src="{{ selected.srcLive }}" style="{{ selected.feedStyle }}">
+                <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0)_0px,rgba(0,0,0,0)_2px,rgba(0,0,0,0.14)_3px);pointer-events:none;"></div>
+                <div style="position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(180deg,rgba(120,180,255,0.12),transparent);pointer-events:none;animation:scScan 6s linear infinite;"></div>
+                <sc-for list="{{ selected.boxes }}" as="b" hint-placeholder-count="0">
+                  <div style="{{ b.style }}"><span style="{{ b.chipStyle }}">{{ b.label }}</span></div>
+                </sc-for>
+                <div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;">
+                  <div style="display:flex;align-items:center;gap:9px;">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;color:#eef2f6;text-shadow:0 1px 4px #000;">{{ selected.id }}</span>
+                    <span style="font-size:11px;letter-spacing:0.1em;color:#b4c0cc;text-shadow:0 1px 4px #000;">{{ selected.zone }}</span>
+                  </div>
+                  <div style="{{ selected.liveTagStyle }}">{{ selected.statusLabel }}</div>
+                </div>
+                <div style="position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;background:linear-gradient(0deg,rgba(4,6,9,0.85),transparent);">
+                  <span style="font-size:14px;font-weight:500;color:#eef2f6;text-shadow:0 1px 4px #000;">{{ selected.name }}</span>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#a8b8c8;text-shadow:0 1px 4px #000;">{{ selected.stamp }}</span>
+                </div>
+              </div>
+              <div style="flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);">
+                <div style="background:#0a0e13;padding:9px 12px;display:flex;flex-direction:column;gap:3px;"><span style="font-size:8px;letter-spacing:0.16em;color:#586472;font-family:'IBM Plex Mono',monospace;">STATUS</span><span style="{{ selected.detailStatusStyle }}">{{ selected.statusLabel }}</span></div>
+                <div style="background:#0a0e13;padding:9px 12px;display:flex;flex-direction:column;gap:3px;"><span style="font-size:8px;letter-spacing:0.16em;color:#586472;font-family:'IBM Plex Mono',monospace;">DETECTIONS</span><span style="font-size:13px;color:#e0e7ee;font-family:'IBM Plex Mono',monospace;">{{ selected.detCount }} ACTIVE</span></div>
+                <div style="background:#0a0e13;padding:9px 12px;display:flex;flex-direction:column;gap:3px;"><span style="font-size:8px;letter-spacing:0.16em;color:#586472;font-family:'IBM Plex Mono',monospace;">FEED RATE</span><span style="font-size:13px;color:oklch(0.78 0.11 152);font-family:'IBM Plex Mono',monospace;">{{ selected.ping }}</span></div>
+                <div style="background:#0a0e13;padding:9px 12px;display:flex;flex-direction:column;gap:3px;"><span style="font-size:8px;letter-spacing:0.16em;color:#586472;font-family:'IBM Plex Mono',monospace;">RESOLUTION</span><span style="font-size:13px;color:#e0e7ee;font-family:'IBM Plex Mono',monospace;">{{ selected.res }}</span></div>
+              </div>
+            </div>
+            <div style="width:186px;flex:0 0 186px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;">
+              <sc-for list="{{ railCameras }}" as="cam" hint-placeholder-count="9">
+                <div onClick="{{ cam.onSelect }}" style="{{ cam.railStyle }}">
+                  <img src="{{ cam.src }}" style="{{ cam.feedStyle }}">
+                  <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0)_0px,rgba(0,0,0,0)_2px,rgba(0,0,0,0.16)_3px);pointer-events:none;"></div>
+                  <sc-if value="{{ cam.offline }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:rgba(6,8,11,0.6);display:flex;align-items:center;justify-content:center;"><span style="font-family:'IBM Plex Mono',monospace;font-size:7.5px;letter-spacing:0.12em;color:oklch(0.66 0.16 27);">SIGNAL LOST</span></div></sc-if>
+                  <div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:5px 6px;">
+                    <span style="font-family:'IBM Plex Mono',monospace;font-size:8px;color:#e6ecf2;text-shadow:0 1px 2px #000;">{{ cam.id }}</span>
+                    <div style="{{ cam.dotStyle }}"></div>
+                  </div>
+                  <div style="position:absolute;bottom:0;left:0;right:0;padding:4px 6px;background:linear-gradient(0deg,rgba(4,6,9,0.8),transparent);"><span style="font-size:8px;color:#cfd8e0;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;">{{ cam.name }}</span></div>
+                  <div style="{{ cam.selRingStyle }}"></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- PEOPLE -->
+        <sc-if value="{{ isPeople }}" hint-placeholder-val="{{ false }}">
+          <div style="height:100%;display:flex;gap:12px;">
+            <div style="flex:1;position:relative;overflow:hidden;background:#04060a;border:1px solid oklch(0.62 0.12 152 / 0.5);box-shadow:0 0 0 1px oklch(0.62 0.12 152 / 0.22),0 10px 40px rgba(0,0,0,0.5);">
+              <img src="/people/video" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;">
+              <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0)_0px,rgba(0,0,0,0)_2px,rgba(0,0,0,0.12)_3px);pointer-events:none;"></div>
+              <div style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;">
+                <div style="display:flex;align-items:center;gap:9px;">
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;color:#eef2f6;text-shadow:0 1px 4px #000;">NEST-01</span>
+                  <span style="font-size:11px;letter-spacing:0.1em;color:#b4c0cc;text-shadow:0 1px 4px #000;">PEOPLE TRACKING · HLS</span>
+                </div>
+                <div style="{{ people.badgeStyle }}">{{ people.statusLabel }}</div>
+              </div>
+              <div style="position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;background:linear-gradient(0deg,rgba(4,6,9,0.85),transparent);">
+                <span style="font-size:14px;font-weight:500;color:#eef2f6;text-shadow:0 1px 4px #000;">Boardwalk Cam · Live Feed</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#a8b8c8;text-shadow:0 1px 4px #000;">{{ people.stamp }}</span>
+              </div>
+            </div>
+            <div style="width:272px;flex:0 0 272px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);">
+                <div style="background:#0a0e13;padding:11px 12px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:8px;letter-spacing:0.16em;color:#586472;font-family:'IBM Plex Mono',monospace;">PEOPLE DETECTED</span><span style="font-size:22px;font-weight:600;color:oklch(0.78 0.11 152);font-family:'IBM Plex Mono',monospace;">{{ people.count }}</span></div>
+                <div style="background:#0a0e13;padding:11px 12px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:8px;letter-spacing:0.16em;color:#586472;font-family:'IBM Plex Mono',monospace;">TRACKED IDS</span><span style="font-size:22px;font-weight:600;color:#e0e7ee;font-family:'IBM Plex Mono',monospace;">{{ people.tracks }}</span></div>
+                <div style="background:#0a0e13;padding:11px 12px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:8px;letter-spacing:0.16em;color:#586472;font-family:'IBM Plex Mono',monospace;">STATUS</span><span style="{{ people.statusStyle }}">{{ people.statusLabel }}</span></div>
+                <div style="background:#0a0e13;padding:11px 12px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:8px;letter-spacing:0.16em;color:#586472;font-family:'IBM Plex Mono',monospace;">TRACKING FPS</span><span style="font-size:13px;color:#e0e7ee;font-family:'IBM Plex Mono',monospace;">{{ people.fps }}</span></div>
+              </div>
+              <div style="border:1px solid rgba(255,255,255,0.07);background:#0a0e13;padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:8px;letter-spacing:0.16em;color:#586472;font-family:'IBM Plex Mono',monospace;">DETECTION CONFIDENCE</span><span style="font-size:11px;color:oklch(0.78 0.11 152);font-family:'IBM Plex Mono',monospace;">{{ people.conf }}</span></div>
+                <div style="height:4px;background:rgba(255,255,255,0.08);"><div style="{{ people.confBarStyle }}"></div></div>
+              </div>
+              <div style="border:1px solid rgba(255,255,255,0.07);background:#0a0e13;padding:4px 12px;display:flex;flex-direction:column;">
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-family:'IBM Plex Mono',monospace;font-size:9.5px;"><span style="color:#586472;letter-spacing:0.1em;">STREAM FPS</span><span style="color:#9aa6b3;">{{ people.streamFps }}</span></div>
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-family:'IBM Plex Mono',monospace;font-size:9.5px;"><span style="color:#586472;letter-spacing:0.1em;">ID SWITCHES</span><span style="color:#9aa6b3;">{{ people.idSwitches }}</span></div>
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-family:'IBM Plex Mono',monospace;font-size:9.5px;"><span style="color:#586472;letter-spacing:0.1em;">AVG TRACK LIFE</span><span style="color:#9aa6b3;">{{ people.lifetime }}</span></div>
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-family:'IBM Plex Mono',monospace;font-size:9.5px;"><span style="color:#586472;letter-spacing:0.1em;">LAST DETECTION</span><span style="color:oklch(0.78 0.11 152);">{{ people.lastDet }}</span></div>
+                <div style="display:flex;justify-content:space-between;padding:7px 0;font-family:'IBM Plex Mono',monospace;font-size:9.5px;"><span style="color:#586472;letter-spacing:0.1em;">MODEL</span><span style="color:#9aa6b3;">{{ people.model }}</span></div>
+              </div>
+              <sc-for list="{{ people.toggles }}" as="tg" hint-placeholder-count="3">
+                <div onClick="{{ tg.onClick }}" style="{{ tg.rowStyle }}">
+                  <span style="font-size:9.5px;font-weight:600;letter-spacing:0.14em;">{{ tg.label }}</span>
+                  <span style="{{ tg.stateStyle }}">{{ tg.stateLabel }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- telemetry strip -->
+      <div style="height:26px;flex:0 0 26px;display:flex;align-items:center;gap:22px;padding:0 16px;border-top:1px solid rgba(255,255,255,0.06);background:#080b10;font-family:'IBM Plex Mono',monospace;font-size:9px;">
+        <span style="color:#586472;letter-spacing:0.1em;">GRID LATENCY <span style="color:oklch(0.78 0.11 152);">22ms</span></span>
+        <span style="color:#586472;letter-spacing:0.1em;">BANDWIDTH <span style="color:#9aa6b3;">1.84 Gb/s</span></span>
+        <span style="color:#586472;letter-spacing:0.1em;">STORAGE <span style="color:#9aa6b3;">61.2% · 30d retention</span></span>
+        <span style="margin-left:auto;color:#586472;letter-spacing:0.1em;">SYNC <span style="color:oklch(0.78 0.11 152);">NOMINAL</span></span>
+      </div>
+    </div>
+
+    <!-- RIGHT: ALERTS -->
+    <div style="width:322px;flex:0 0 322px;border-left:1px solid rgba(255,255,255,0.08);background:#080b10;display:flex;flex-direction:column;min-height:0;">
+      <div style="height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:9.5px;font-weight:600;letter-spacing:0.2em;color:#8592a0;">ALERT FEED</span>
+          <div style="width:5px;height:5px;background:oklch(0.72 0.16 25);border-radius:50%;animation:scBlink 1.4s infinite;"></div>
+        </div>
+        <span style="font-size:9px;color:#4c5561;font-family:'IBM Plex Mono',monospace;letter-spacing:0.08em;">LAST 20 MIN</span>
+      </div>
+      <div style="flex:1;overflow-y:auto;">
+        <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="8">
+          <div onClick="{{ a.onSelect }}" style="{{ a.rowStyle }}">
+            <div style="{{ a.barStyle }}"></div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:10px 12px 10px 10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span style="{{ a.tagStyle }}">{{ a.sev }}</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:#5b6572;letter-spacing:0.04em;">{{ a.time }}</span>
+              </div>
+              <span style="font-size:12px;font-weight:500;color:#d7dfe7;line-height:1.3;">{{ a.msg }}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:oklch(0.72 0.1 242);letter-spacing:0.06em;">{{ a.camId }}</span>
+                <span style="font-size:9.5px;color:#59636f;">{{ a.loc }}</span>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:0 0 auto;border-top:1px solid rgba(255,255,255,0.06);padding:10px 14px;display:flex;gap:8px;">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border:1px solid rgba(255,255,255,0.07);"><span style="font-size:15px;font-weight:600;color:oklch(0.72 0.16 27);font-family:'IBM Plex Mono',monospace;">{{ sevHigh }}</span><span style="font-size:8px;letter-spacing:0.12em;color:#586472;font-family:'IBM Plex Mono',monospace;">HIGH</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border:1px solid rgba(255,255,255,0.07);"><span style="font-size:15px;font-weight:600;color:oklch(0.75 0.13 70);font-family:'IBM Plex Mono',monospace;">{{ sevMed }}</span><span style="font-size:8px;letter-spacing:0.12em;color:#586472;font-family:'IBM Plex Mono',monospace;">MED</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border:1px solid rgba(255,255,255,0.07);"><span style="font-size:15px;font-weight:600;color:oklch(0.7 0.1 242);font-family:'IBM Plex Mono',monospace;">{{ sevLow }}</span><span style="font-size:8px;letter-spacing:0.12em;color:#586472;font-family:'IBM Plex Mono',monospace;">LOW</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { selectedId: 'CAM-01', zone: 'All', view: 'wall', now: new Date(), tick: 0, live: null, people: null };
+
+  componentDidMount() {
+    this._t = setInterval(() => this.setState({ now: new Date() }), 1000);
+    // render tick: picks up the newest pumped snapshot blobs + clock
+    this._f = setInterval(() => this.setState({ tick: Date.now() }), 125);
+    this._blobs = {};      // camIndex -> latest snapshot object-URL
+    this._oldBlobs = {};   // previous generation, revoked one swap later
+    const poll = () => fetch('/api/status')
+      .then(r => r.json())
+      .then(live => {
+        this.setState({ live });
+        // one fetch-pump per camera: each waits for its own fetch to finish
+        // before asking again, so the browser's ~6-connections-per-host pool
+        // is shared fairly and no tile starves (re-pointing 20 <img> tags at
+        // fresh URLs every tick starves everything after the first ~6)
+        if (!this._pumping && live.cams) {
+          this._pumping = true;
+          live.cams.forEach(c => this._pump(c.index));
+        }
+      })
+      .catch(() => {});
+    this._p = setInterval(poll, 2000);
+    poll();
+    this._pollPeople = () => fetch('/api/people')
+      .then(r => r.json())
+      .then(people => this.setState({ people }))
+      .catch(() => {});
+    this._pp = setInterval(this._pollPeople, 1000);
+    this._pollPeople();
+  }
+
+  togglePeople(key) {
+    const p = this.state.people;
+    const cur = p && p.config ? !!p.config[key] : true;
+    fetch('/api/people', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ [key]: !cur })
+    }).then(() => this._pollPeople()).catch(() => {});
+  }
+
+  peopleVM() {
+    const p = this.state.people;
+    const cfg = (p && p.config) || { enabled: true, boxes: true, ids: true };
+    const m = (p && p.metrics) || {};
+    const status = !p || !p.available ? 'SYNC'
+      : (!p.online ? 'OFFLINE' : (cfg.enabled ? 'ACTIVE' : 'PAUSED'));
+    const sColor = status === 'ACTIVE' ? 'oklch(0.76 0.11 152)'
+      : status === 'PAUSED' ? 'oklch(0.75 0.13 70)' : 'oklch(0.66 0.16 27)';
+    const conf = m.average_confidence || 0;
+    const tog = (key, label) => {
+      const on = !!cfg[key];
+      return {
+        label,
+        onClick: () => this.togglePeople(key),
+        stateLabel: on ? 'ON' : 'OFF',
+        rowStyle: {
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          cursor: 'pointer', padding: '10px 12px', flex: '0 0 auto',
+          border: '1px solid ' + (on ? 'oklch(0.62 0.12 152 / 0.55)' : 'rgba(255,255,255,0.09)'),
+          background: on ? 'oklch(0.62 0.12 152 / 0.08)' : 'transparent',
+          color: on ? 'oklch(0.82 0.09 152)' : '#7a8593'
+        },
+        stateStyle: {
+          font: "600 9px/1 'IBM Plex Mono',monospace", letterSpacing: '0.12em',
+          padding: '3px 7px', color: on ? 'oklch(0.78 0.11 152)' : '#59636f',
+          border: '1px solid ' + (on ? 'oklch(0.62 0.12 152 / 0.5)' : 'rgba(255,255,255,0.12)')
+        }
+      };
+    };
+    return {
+      count: m.people_detected != null ? m.people_detected : '—',
+      tracks: m.active_tracks != null ? m.active_tracks : '—',
+      statusLabel: status,
+      statusStyle: { fontSize: '13px', color: sColor, fontFamily: "'IBM Plex Mono',monospace" },
+      badgeStyle: {
+        display: 'flex', alignItems: 'center', gap: '4px',
+        font: "500 9px/1 'IBM Plex Mono',monospace", letterSpacing: '0.1em',
+        color: sColor, padding: '3px 6px', background: 'rgba(4,7,11,0.7)',
+        border: '1px solid ' + sColor.replace(')', ' / 0.4)')
+      },
+      fps: m.tracking_fps != null ? m.tracking_fps + ' det/s' : '—',
+      streamFps: p && p.streamFps != null ? p.streamFps + ' fps' : '—',
+      conf: (conf * 100).toFixed(0) + '%',
+      confBarStyle: {
+        height: '100%', width: Math.min(conf * 100, 100) + '%',
+        background: 'oklch(0.76 0.11 152)', transition: 'width 0.4s'
+      },
+      idSwitches: m.id_switches != null ? m.id_switches : '—',
+      lifetime: m.track_lifetime != null ? m.track_lifetime + 's' : '—',
+      lastDet: (p && p.lastDetection) || '—',
+      model: (p && p.detector) || '—',
+      stamp: this.fmtClock(this.state.now),
+      toggles: [
+        tog('enabled', 'ENABLE TRACKING'),
+        tog('boxes', 'SHOW BOUNDING BOXES'),
+        tog('ids', 'SHOW TRACK IDS')
+      ]
+    };
+  }
+
+  async _pump(i) {
+    while (true) {
+      try {
+        const r = await fetch('/frame/' + i, { cache: 'no-store' });
+        if (r.ok) {
+          const blob = await r.blob();
+          if (this._oldBlobs[i]) URL.revokeObjectURL(this._oldBlobs[i]);
+          this._oldBlobs[i] = this._blobs[i];
+          this._blobs[i] = URL.createObjectURL(blob);
+        }
+      } catch (e) {}
+      await new Promise(res => setTimeout(res, 150));
+    }
+  }
+
+  componentWillUnmount() { clearInterval(this._t); clearInterval(this._f); clearInterval(this._p); clearInterval(this._pp); }
+
+  // Camera roster comes entirely from /api/status — server.py builds it
+  // from the lists in Data/ (NY_Cameras.txt, NJ_Cameras.txt), so adding a
+  // feed there is all it takes. Boxes are drawn server-side in Python.
+  cams() {
+    const live = this.state.live;
+    return (live && live.cams) || [];
+  }
+
+  camStatus(c) {
+    if (!c || !c.online) return 'offline';
+    return c.fps > 0 && c.fps < 8 ? 'degraded' : 'online';
+  }
+
+  statusMeta(status) {
+    if (status === 'online') return { color: 'oklch(0.76 0.11 152)', label: 'LIVE' };
+    if (status === 'degraded') return { color: 'oklch(0.76 0.13 70)', label: 'DEGRADED' };
+    return { color: 'oklch(0.66 0.16 27)', label: 'OFFLINE' };
+  }
+
+  camVM(cam) {
+    cam = cam || { index: 0, id: '——', name: 'Connecting to grid…', zone: '', region: '',
+                   online: false, detections: 0, fps: 0, res: '—' };
+    const status = this.camStatus(cam);
+    const sm = this.statusMeta(status);
+    const selected = cam.id === this.state.selectedId;
+    const stamp = this.fmtClock(this.state.now);
+    return {
+      id: cam.id, name: cam.name, zone: cam.zone, statusLabel: sm.label,
+      offline: status === 'offline',
+      ping: cam.online ? cam.fps + ' fps' : '—',
+      res: cam.res || '—',
+      detCount: cam.detections,
+      boxes: [], stamp,
+      src: (this._blobs && this._blobs[cam.index]) || '/frame/' + cam.index,
+      srcLive: '/video/' + cam.index,
+      feedStyle: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', background: '#06090d' },
+      onSelect: () => this.setState({ selectedId: cam.id }),
+      tileStyle: {
+        position: 'relative', overflow: 'hidden', cursor: 'pointer',
+        border: '1px solid ' + (selected ? 'oklch(0.66 0.12 242 / 0.7)' : 'rgba(255,255,255,0.08)'),
+        background: '#06090d', transition: 'border-color 0.15s'
+      },
+      railStyle: {
+        position: 'relative', overflow: 'hidden', cursor: 'pointer', flex: '0 0 auto', height: '96px',
+        border: '1px solid ' + (selected ? 'oklch(0.66 0.12 242 / 0.75)' : 'rgba(255,255,255,0.08)'),
+        background: '#06090d'
+      },
+      liveTagStyle: {
+        display: 'flex', alignItems: 'center', gap: '4px', font: "500 8.5px/1 'IBM Plex Mono',monospace",
+        letterSpacing: '0.1em', color: sm.color, padding: '2px 5px', background: 'rgba(4,7,11,0.7)',
+        border: '1px solid ' + sm.color.replace(')', ' / 0.4)')
+      },
+      detailStatusStyle: { fontSize: '13px', color: sm.color, fontFamily: "'IBM Plex Mono',monospace" },
+      dotStyle: { width: '6px', height: '6px', borderRadius: '50%', background: sm.color, boxShadow: '0 0 6px ' + sm.color },
+      selRingStyle: selected
+        ? { position: 'absolute', inset: 0, boxShadow: 'inset 0 0 0 1px oklch(0.66 0.12 242 / 0.5), inset 0 0 22px oklch(0.6 0.12 242 / 0.2)', pointerEvents: 'none' }
+        : { display: 'none' }
+    };
+  }
+
+  buildAlerts() {
+    const S = {
+      HIGH: 'oklch(0.72 0.16 27)', CRIT: 'oklch(0.66 0.18 22)',
+      MED: 'oklch(0.75 0.13 70)', LOW: 'oklch(0.7 0.1 242)'
+    };
+    const raw = (this.state.live && this.state.live.alerts) || [];
+    return raw.map((a, i) => ({
+      ...a,
+      onSelect: () => this.setState({ selectedId: a.camId }),
+      tagStyle: {
+        font: "600 8.5px/1 'IBM Plex Mono',monospace", letterSpacing: '0.14em', color: S[a.sev],
+        border: '1px solid ' + S[a.sev].replace(')', ' / 0.45)'), padding: '2px 5px'
+      },
+      barStyle: { width: '2px', flex: '0 0 2px', background: S[a.sev], alignSelf: 'stretch' },
+      rowStyle: {
+        display: 'flex', cursor: 'pointer',
+        borderBottom: '1px solid rgba(255,255,255,0.05)',
+        background: i === 0 ? 'rgba(255,255,255,0.02)' : 'transparent'
+      }
+    }));
+  }
+
+  fmtClock(d) {
+    return [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+  }
+  fmtDate(d) {
+    const mo = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getUTCMonth()];
+    return String(d.getUTCDate()).padStart(2, '0') + ' ' + mo + ' ' + d.getUTCFullYear();
+  }
+
+  renderVals() {
+    const cams = this.cams();
+    const st = this.state;
+    // zone chips build themselves from whatever cameras the server reports
+    const zoneNames = ['All'].concat([...new Set(cams.map(c => c.zone))]);
+    const filtered = st.zone === 'All' ? cams : cams.filter(c => c.zone === st.zone);
+    const selCam = cams.find(c => c.id === st.selectedId) || cams[0] || null;
+    const isWall = st.view === 'wall';
+    const isFocus = st.view === 'focus';
+    const isPeople = st.view === 'people';
+    const alerts = this.buildAlerts();
+    const onlineCount = cams.filter(c => this.camStatus(c) !== 'offline').length;
+    const detMsSum = cams.reduce((n, c) => n + (c.detMs || 0), 0);
+
+    const zones = zoneNames.map(z => ({
+      name: z,
+      onSelect: () => this.setState({ zone: z }),
+      style: {
+        font: "500 9px/1 'IBM Plex Mono',monospace", letterSpacing: '0.08em', cursor: 'pointer',
+        padding: '4px 8px', border: '1px solid ' + (st.zone === z ? 'oklch(0.6 0.11 242 / 0.6)' : 'rgba(255,255,255,0.08)'),
+        color: st.zone === z ? 'oklch(0.82 0.09 242)' : '#7a8593',
+        background: st.zone === z ? 'oklch(0.6 0.11 242 / 0.12)' : 'transparent'
+      }
+    }));
+
+    const camList = cams.map(c => {
+      const status = this.camStatus(c);
+      const sm = this.statusMeta(status);
+      const sel = c.id === st.selectedId;
+      const dim = st.zone !== 'All' && c.zone !== st.zone;
+      return {
+        id: c.id, name: c.name, sub: c.zone.toUpperCase() + ' · ' + (status === 'offline' ? 'NO SIGNAL' : c.detections + ' DET'),
+        onSelect: () => this.setState({ selectedId: c.id }),
+        rowStyle: {
+          display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 9px', cursor: 'pointer',
+          marginBottom: '2px', opacity: dim ? 0.4 : 1,
+          borderLeft: '2px solid ' + (sel ? 'oklch(0.66 0.12 242)' : 'transparent'),
+          background: sel ? 'oklch(0.6 0.11 242 / 0.1)' : 'transparent'
+        },
+        dotStyle: { width: '7px', height: '7px', flex: '0 0 7px', borderRadius: '50%', background: sm.color, boxShadow: '0 0 6px ' + sm.color },
+        idStyle: { font: "500 9px/1 'IBM Plex Mono',monospace", color: sel ? 'oklch(0.78 0.1 242)' : '#4f5865', letterSpacing: '0.04em', flex: '0 0 auto' }
+      };
+    });
+
+    const wallBase = { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '54px', cursor: 'pointer', font: "600 9.5px/1 'IBM Plex Sans',sans-serif", letterSpacing: '0.12em' };
+    const on = { ...wallBase, color: '#0a0e14', background: 'oklch(0.72 0.11 242)' };
+    const off = { ...wallBase, color: '#7a8593', background: 'transparent' };
+
+    const pad = n => String(n).padStart(2, '0');
+    const selVM = this.camVM(selCam);
+    return {
+      clock: this.fmtClock(st.now), date: this.fmtDate(st.now),
+      counts: { total: pad(cams.length), online: pad(onlineCount), alerts: pad(alerts.length) },
+      sevHigh: alerts.filter(a => a.sev === 'HIGH' || a.sev === 'CRIT').length,
+      sevMed: alerts.filter(a => a.sev === 'MED').length,
+      sevLow: alerts.filter(a => a.sev === 'LOW').length,
+      modelName: (st.live && st.live.detector) || 'connecting…',
+      inferMs: cams.length ? (detMsSum / cams.length).toFixed(1) + ' ms / cam' : '—',
+      zones, camList,
+      gridCameras: filtered.map(c => this.camVM(c)),
+      railCameras: cams.map(c => this.camVM(c)),
+      selected: selVM,
+      isWall, isFocus, isPeople,
+      people: this.peopleVM(),
+      centerTitle: isPeople ? 'PEOPLE TRACKING' : isWall ? 'LIVE CAMERA WALL' : 'FOCUS · ' + selVM.id,
+      centerSub: isPeople ? 'NEST-01 · BOARDWALK · HLS'
+        : isWall ? filtered.length + ' FEEDS · ' + (st.zone === 'All' ? 'ALL ZONES' : st.zone.toUpperCase())
+        : selVM.name.toUpperCase(),
+      alerts,
+      setWall: () => this.setState({ view: 'wall' }),
+      setFocus: () => this.setState({ view: 'focus' }),
+      setPeople: () => this.setState({ view: 'people' }),
+      wallBtnStyle: isWall ? on : off,
+      focusBtnStyle: isFocus ? on : off,
+      peopleBtnStyle: isPeople ? on : off
+    };
+  }
+}
+</script>
+</body>
+</html>

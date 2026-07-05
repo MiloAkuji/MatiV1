@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import cv2, numpy; print\\('cv2', cv2.__version__\\)\")",
+      "Bash(python -c \"import flask; print\\('flask', flask.__version__\\)\")",
+      "Bash(python -c \"import ultralytics; print\\('ultralytics', ultralytics.__version__\\)\")"
+    ]
+  }
+}

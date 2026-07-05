@@ -1,0 +1,24 @@
+2026-07-05 15:26:00,249 [INFO] Opening stream: https://hd-auth.skylinewebcams.com/live.m3u8?a=uiol0g3qbgb93g25ruug23c0o6
+2026-07-05 15:26:01,694 [ERROR] Failed to open stream: https://hd-auth.skylinewebcams.com/live.m3u8?a=uiol0g3qbgb93g25ruug23c0o6
+2026-07-05 15:26:24,188 [INFO] Opening stream: https://hd-auth.skylinewebcams.com/live.m3u8?a=uiol0g3qbgb93g25ruug23c0o6
+2026-07-05 15:26:25,763 [INFO] Reported FPS: 15.0
+2026-07-05 15:26:41,646 [INFO] Quit requested by user
+2026-07-05 15:26:41,646 [INFO] Shutting down after 211 frames
+2026-07-05 15:27:46,222 [INFO] Opening stream: https://stream-ue1-charlie.dropcam.com/nexus_aac/3fd540d89d234001bc953ff6a5303a8e/playlist.m3u8?public=JKTTcsayyN
+2026-07-05 15:27:48,305 [INFO] Reported FPS: 30.0
+2026-07-05 15:28:01,043 [INFO] Quit requested by user
+2026-07-05 15:28:01,043 [INFO] Shutting down after 300 frames
+2026-07-05 15:46:29,663 [INFO] Opening stream: q
+2026-07-05 15:46:29,798 [ERROR] Failed to open stream: q
+2026-07-05 15:46:46,809 [INFO] Opening stream: https://s7.nysdot.skyvdn.com/rtplive/R1_049/playlist.m3u8
+2026-07-05 15:46:47,312 [INFO] Reported FPS: 15.0
+2026-07-05 15:46:52,827 [INFO] Quit requested by user
+2026-07-05 15:46:52,827 [INFO] Shutting down after 80 frames
+2026-07-05 15:47:02,414 [INFO] Opening stream: https://s9.nysdot.skyvdn.com/rtplive/R1_2109/playlist.m3u8
+2026-07-05 15:47:02,816 [INFO] Reported FPS: 15.0
+2026-07-05 15:47:05,369 [INFO] Quit requested by user
+2026-07-05 15:47:05,369 [INFO] Shutting down after 39 frames
+2026-07-05 15:47:23,492 [INFO] Opening stream: https://stream-ue1-charlie.dropcam.com/nexus_aac/3fd540d89d234001bc953ff6a5303a8e/playlist.m3u8?public=JKTTcsayyN
+2026-07-05 15:47:34,848 [INFO] Reported FPS: 30.0
+2026-07-05 15:47:41,403 [INFO] Quit requested by user
+2026-07-05 15:47:41,403 [INFO] Shutting down after 160 frames
